@@ -1,5 +1,11 @@
-# Dependabot checks the libraries and actions this project uses every week
-# and opens a pull request when one has an update or a security fix.
+# Dependabot checks the libraries this project uses every week and opens a
+# pull request when one has an update or a security fix.
+#
+# Minor and patch updates (low risk) arrive together in one weekly pull
+# request. Major updates (which can change how a library works) each get
+# their own pull request, so each can be tried on its own: for the hand
+# tracking library (@mediapipe/tasks-vision), that means a quick go with
+# the webcam before merging.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -7,5 +13,6 @@ updates:
     schedule:
       interval: weekly
     groups:
-      npm:
+      npm-minor-and-patch:
         patterns: ["*"]
+        update-types: ["minor", "patch"]

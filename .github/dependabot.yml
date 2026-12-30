@@ -1,0 +1,11 @@
+# Dependabot checks the libraries and actions this project uses every week
+# and opens a pull request when one has an update or a security fix.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
